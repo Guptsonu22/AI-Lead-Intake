@@ -1,0 +1,39 @@
+# Root .gitignore — AI Lead Intake System
+
+# ── Dependencies ──────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ── Environment & Secrets (NEVER commit) ──────────
+.env
+.env.local
+.env.*.local
+server/.env
+
+# ── Build Output ──────────────────────────────────
+/client/build
+/client/.cache
+
+# ── Logs ──────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+
+# ── Runtime Artifacts ─────────────────────────────
+server/generated_pdfs/
+server/sent_emails/
+
+# ── OS Files ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE Files ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Google Service Account (NEVER commit) ─────────
+server/config/google-service-account.json

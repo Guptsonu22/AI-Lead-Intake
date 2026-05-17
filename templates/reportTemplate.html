@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business Audit Report — {{COMPANY_NAME}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0f172a;
+    --blue: #1e3a5f;
+    --indigo: #4f46e5;
+    --purple: #7c3aed;
+    --slate: #475569;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.6;
+  }
+
+  /* ── COVER PAGE ─────────────────────────────────────── */
+  .cover-page {
+    width: 100%;
+    min-height: 297mm;
+    background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 50%, #312e81 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cover-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+
+  .cover-glow-2 {
+    position: absolute;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+    bottom: 50px; left: -80px;
+    border-radius: 50%;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 60px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99,102,241,0.2);
+    border: 1px solid rgba(99,102,241,0.4);
+    color: #a5b4fc;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 30px;
+    width: fit-content;
+    margin-bottom: 50px;
+  }
+
+  .cover-badge::before { content: '●'; color: #6366f1; font-size: 8px; }
+
+  .cover-title-small {
+    font-size: 12pt;
+    color: #94a3b8;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .cover-company {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42pt;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .cover-subtitle {
+    font-size: 16pt;
+    color: #94a3b8;
+    font-weight: 300;
+    margin-bottom: 50px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #7c3aed);
+    border-radius: 2px;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: auto;
+    margin-bottom: 0;
+  }
+
+  .cover-meta-item { }
+  .cover-meta-label {
+    font-size: 8pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cover-meta-value {
+    font-size: 10pt;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .cover-footer {
+    position: relative;
+    z-index: 2;
+    padding: 20px 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-footer-brand { color: #64748b; font-size: 9pt; }
+  .cover-footer-brand strong { color: #a5b4fc; }
+  .cover-footer-id { color: #334155; font-size: 8pt; font-family: monospace; }
+
+  /* ── REPORT PAGES ────────────────────────────────────── */
+  .report-page {
+    padding: 48px 52px;
+    page-break-after: always;
+    position: relative;
+  }
+
+  .report-page:last-child { page-break-after: avoid; }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .page-header-brand {
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--indigo);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .page-header-meta {
+    font-size: 8pt;
+    color: #94a3b8;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 8px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 2px;
+    background: var(--indigo);
+    border-radius: 1px;
+  }
+
+  h2.section-title {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-size: 10pt;
+    color: var(--slate);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  /* ── EXECUTIVE SUMMARY CARD ──────────────────────────── */
+  .exec-summary-card {
+    background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exec-summary-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #6366f1, #7c3aed);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .exec-summary-card p {
+    font-size: 11pt;
+    line-height: 1.75;
+    color: #1e293b;
+  }
+
+  /* ── METRICS ROW ─────────────────────────────────────── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .metric-card {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .metric-value {
+    font-size: 22pt;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-size: 8pt;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── INFO BLOCK ──────────────────────────────────────── */
+  .info-block {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+  }
+
+  .info-block p {
+    font-size: 10pt;
+    color: var(--slate);
+    line-height: 1.75;
+  }
+
+  /* ── NUMBERED LIST ITEMS ─────────────────────────────── */
+  .numbered-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .numbered-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 10pt;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .numbered-list li:hover { border-color: #c7d2fe; }
+
+  .list-number {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* ── PAIN POINTS (red accent) ────────────────────────── */
+  .pain-list li { border-left: 3px solid #ef4444; }
+  .pain-list .list-number { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+  /* ── AUTOMATION (green accent) ───────────────────────── */
+  .auto-list li { border-left: 3px solid #10b981; }
+  .auto-list .list-number { background: linear-gradient(135deg, #10b981, #059669); }
+
+  /* ── GROWTH (amber accent) ───────────────────────────── */
+  .growth-list li { border-left: 3px solid #f59e0b; }
+  .growth-list .list-number { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+  /* ── TWO COLUMN GRID ─────────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .col-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .col-card-title {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--indigo);
+    margin-bottom: 10px;
+  }
+
+  .col-card p {
+    font-size: 9.5pt;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ── OUTREACH BOX ────────────────────────────────────── */
+  .outreach-card {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 24px;
+  }
+
+  .outreach-card p {
+    font-size: 10pt;
+    color: #cbd5e1;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .outreach-card p:last-child { margin-bottom: 0; }
+
+  /* ── STATUS BADGE ────────────────────────────────────── */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .status-ok { background: #dcfce7; color: #166534; }
+  .status-warn { background: #fef9c3; color: #854d0e; }
+
+  /* ── PAGE FOOTER ─────────────────────────────────────── */
+  .page-footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 36px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 52px;
+  }
+
+  .page-footer span {
+    font-size: 7.5pt;
+    color: #475569;
+  }
+
+  .page-footer .footer-center { color: #6366f1; font-weight: 600; letter-spacing: 1px; }
+
+  /* ── SECTION DIVIDER ─────────────────────────────────── */
+  .section-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* Website intel grid */
+  .intel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .intel-item {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .intel-item-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+
+  .intel-item-value {
+    font-size: 9.5pt;
+    color: var(--text);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  COVER PAGE                                                -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow-2"></div>
+
+  <div class="cover-content">
+    <div class="cover-badge">AI Intelligence Report</div>
+
+    <div class="cover-title-small">Confidential Business Audit Prepared for</div>
+    <div class="cover-company">{{COMPANY_NAME}}</div>
+    <div class="cover-subtitle">AI Automation &amp; Growth Strategy Analysis</div>
+    <div class="cover-divider"></div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Prepared For</div>
+        <div class="cover-meta-value">{{CONTACT_NAME}}</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Industry</div>
+        <div class="cover-meta-value">{{INDUSTRY}}</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Generated</div>
+        <div class="cover-meta-value">{{GENERATED_AT}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-brand">Powered by <strong>AI Audit Engine</strong> — Gemini Intelligence</div>
+    <div class="cover-footer-id">Report ID: {{REPORT_ID}}</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 2 — EXECUTIVE SUMMARY                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="report-page">
+  <div class="page-header">
+    <div class="page-header-brand">AI Audit Report — {{COMPANY_NAME}}</div>
+    <div class="page-header-meta">{{REPORT_ID}} · Confidential</div>
+  </div>
+
+  <div class="section-tag">Section 01</div>
+  <h2 class="section-title">Executive Summary</h2>
+  <div class="section-subtitle">High-level findings and strategic overview for {{COMPANY_NAME}}</div>
+
+  <div class="exec-summary-card">
+    <p>{{EXECUTIVE_SUMMARY}}</p>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-value">5</div>
+      <div class="metric-label">Pain Points Identified</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">5</div>
+      <div class="metric-label">Automation Opportunities</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">4</div>
+      <div class="metric-label">Growth Strategies</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-title">📋 Report Scope</div>
+      <p>This audit covers operational efficiency, AI automation opportunities, digital presence, and strategic growth pathways tailored specifically for {{COMPANY_NAME}} in the {{INDUSTRY}} sector.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-card-title">🔬 Methodology</div>
+      <p>Analysis combines live website intelligence extraction, industry benchmarking, and AI-driven pattern recognition to surface actionable opportunities unique to your business context.</p>
+    </div>
+  </div>
+
+  <div class="section-tag">Website Intelligence</div>
+  <div class="intel-grid">
+    <div class="intel-item">
+      <div class="intel-item-label">Website Title</div>
+      <div class="intel-item-value">{{WEBSITE_TITLE}}</div>
+    </div>
+    <div class="intel-item">
+      <div class="intel-item-label">Analysis Status</div>
+      <div class="intel-item-value">{{SCRAPING_STATUS}}</div>
+    </div>
+  </div>
+
+  <div class="intel-item" style="margin-bottom:0;">
+    <div class="intel-item-label">Meta Description</div>
+    <div class="intel-item-value">{{WEBSITE_DESCRIPTION}}</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 3 — COMPANY UNDERSTANDING + PAIN POINTS             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="report-page">
+  <div class="page-header">
+    <div class="page-header-brand">AI Audit Report — {{COMPANY_NAME}}</div>
+    <div class="page-header-meta">{{REPORT_ID}} · Confidential</div>
+  </div>
+
+  <div class="section-tag">Section 02</div>
+  <h2 class="section-title">Company Understanding</h2>
+  <div class="section-subtitle">Our assessment of {{COMPANY_NAME}}'s business model and market position</div>
+
+  <div class="info-block">
+    <p>{{COMPANY_UNDERSTANDING}}</p>
+  </div>
+
+  <hr class="section-sep">
+
+  <div class="section-tag">Section 03</div>
+  <h2 class="section-title">Business Pain Points</h2>
+  <div class="section-subtitle">Key operational and strategic challenges identified for your business profile</div>
+
+  <ul class="numbered-list pain-list">
+    {{PAIN_POINTS_LIST}}
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 4 — AUTOMATION OPPORTUNITIES + WEBSITE              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="report-page">
+  <div class="page-header">
+    <div class="page-header-brand">AI Audit Report — {{COMPANY_NAME}}</div>
+    <div class="page-header-meta">{{REPORT_ID}} · Confidential</div>
+  </div>
+
+  <div class="section-tag">Section 04</div>
+  <h2 class="section-title">AI Automation Opportunities</h2>
+  <div class="section-subtitle">High-ROI automation use cases prioritized for {{COMPANY_NAME}}</div>
+
+  <ul class="numbered-list auto-list">
+    {{AUTOMATION_LIST}}
+  </ul>
+
+  <hr class="section-sep">
+
+  <div class="section-tag">Section 05</div>
+  <h2 class="section-title">Website Improvements</h2>
+  <div class="section-subtitle">Actionable enhancements for {{WEBSITE}} to improve conversion and visibility</div>
+
+  <ul class="numbered-list">
+    {{WEBSITE_IMPROVEMENTS_LIST}}
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 5 — GROWTH + OUTREACH                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="report-page">
+  <div class="page-header">
+    <div class="page-header-brand">AI Audit Report — {{COMPANY_NAME}}</div>
+    <div class="page-header-meta">{{REPORT_ID}} · Confidential</div>
+  </div>
+
+  <div class="section-tag">Section 06</div>
+  <h2 class="section-title">Growth Recommendations</h2>
+  <div class="section-subtitle">Strategic moves to accelerate {{COMPANY_NAME}}'s trajectory</div>
+
+  <ul class="numbered-list growth-list">
+    {{GROWTH_RECOMMENDATIONS_LIST}}
+  </ul>
+
+  <hr class="section-sep">
+
+  <div class="section-tag">Section 07</div>
+  <h2 class="section-title">Personalized Outreach Insights</h2>
+  <div class="section-subtitle">Engagement strategy tailored for {{COMPANY_NAME}}</div>
+
+  <div class="outreach-card">
+    <p>{{OUTREACH_INSIGHTS}}</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 6 — CLOSING                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="report-page" style="page-break-after:avoid;">
+  <div class="page-header">
+    <div class="page-header-brand">AI Audit Report — {{COMPANY_NAME}}</div>
+    <div class="page-header-meta">{{REPORT_ID}} · Confidential</div>
+  </div>
+
+  <div style="text-align:center; padding: 60px 40px;">
+    <div style="font-size:40pt; margin-bottom:24px;">🤖</div>
+    <h2 style="font-size:22pt; font-weight:700; color:#0f172a; margin-bottom:12px;">Ready to Take Action?</h2>
+    <p style="font-size:12pt; color:#475569; max-width:480px; margin:0 auto 32px; line-height:1.7;">
+      This report contains tailored intelligence specific to {{COMPANY_NAME}}.
+      The opportunities identified represent significant potential for operational improvement and competitive advantage.
+    </p>
+    <div style="display:inline-block; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; padding:14px 36px; border-radius:8px; font-weight:700; font-size:12pt;">
+      Schedule a Strategy Call Today
+    </div>
+    <div style="margin-top:48px; padding-top:32px; border-top:1px solid #e2e8f0;">
+      <p style="font-size:9pt; color:#94a3b8; margin-bottom:6px;">Report prepared for <strong style="color:#475569;">{{CONTACT_NAME}}</strong> · <strong style="color:#475569;">{{CONTACT_EMAIL}}</strong></p>
+      <p style="font-size:8pt; color:#cbd5e1;">Generated: {{GENERATED_AT}} · Report ID: {{REPORT_ID}}</p>
+      <p style="font-size:8pt; color:#cbd5e1; margin-top:4px;">This report is confidential and intended solely for {{COMPANY_NAME}}. All AI analysis based on publicly available information.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Fixed footer on all report pages -->
+<div class="page-footer">
+  <span>{{COMPANY_NAME}} — AI Business Audit</span>
+  <span class="footer-center">AI AUDIT ENGINE</span>
+  <span>{{GENERATED_AT}}</span>
+</div>
+
+</body>
+</html>
